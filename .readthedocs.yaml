@@ -7,9 +7,10 @@ build:
 
 python:
    install:
-   - requirements: docs/requirements.txt
-   - method: pip
-     path: .
+   - method: uv
+     command: sync
+     groups:
+     - doc
 
 sphinx:
   builder: html
