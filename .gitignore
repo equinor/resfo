@@ -33,3 +33,6 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+
+# Environments
+.venv/
