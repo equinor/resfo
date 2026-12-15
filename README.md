@@ -46,16 +46,22 @@ For more information, see [the docs](http://resfo.rtfd.io).
 How to contribute
 =================
 
-The easiest way to set up a nice development environment for resfo is to use tox (can be installed via `pip install tox` or
-`sudo apt install tox` on ubuntu), then all testing and linting can be ran with
+The easiest way to set up a development environment for resfo is to use [uv](https://docs.astral.sh/uv/).
+Tests can be ran with
 
 ```bash
-tox
+uv run pytest
+```
+
+Style checks and docs can be built with
+
+```bash
+uv run pre-commit run --all-files
+uv run --group doc sphinx-build -E -W -c docs/source/ -b html docs/source/ docs/build/html
 ```
 
 You can also set up `pre-commit` to ensure style checks are done as you commit:
 
 ```bash
-pip install pre-commit
-pre-commit install
+uv run pre-commit install
 ```

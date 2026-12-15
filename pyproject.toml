@@ -15,6 +15,7 @@ classifiers=[
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
+requires-python = ">=3.10"
 dependencies = ["numpy", "typing_extensions"]
 dynamic=["version"]
 
@@ -33,16 +34,15 @@ license = "LGPL-3.0-or-later"
 "Documentation" = "https://resfo.readthedocs.io/en/stable/"
 "Bug Tracker" = "https://github.com/equinor/resfo/issues"
 
-[project.optional-dependencies]
-doc = [
-    "sphinx",
-    "sphinx-rtd-theme",
-]
+[dependency-groups]
 dev = [
     "pytest",
     "hypothesis",
-    "tox",
-    "pre-commit"
+    "pre-commit",
+]
+doc = [
+    "sphinx",
+    "sphinx-rtd-theme",
 ]
 
 [tool.setuptools_scm]
@@ -114,3 +114,11 @@ ignore = ["PLW2901",  # redefined-loop-name
 
 [tool.ruff.lint.pylint]
 max-args = 10
+
+[tool.pytest.ini_options]
+addopts = [
+    "-ra",
+    "--durations=5",
+    "--doctest-glob=*.rst",
+    "--doctest-modules",
+]
