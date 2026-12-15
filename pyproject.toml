@@ -122,3 +122,7 @@ addopts = [
     "--doctest-glob=*.rst",
     "--doctest-modules",
 ]
+
+[tool.uv]
+fork-strategy = "requires-python"
+exclude-newer = "7 days"
