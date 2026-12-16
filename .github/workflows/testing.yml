@@ -26,5 +26,5 @@ jobs:
       - name: Test
         run: uv run pytest
       - name: Build docs
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.14'
         run: uv run --group doc sphinx-build -E -W -c docs/source/ -b html docs/source/ docs/build/html
